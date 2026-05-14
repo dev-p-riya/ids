@@ -1,0 +1,30 @@
+# Virtual environments
+backend/venv/
+ml/venv/
+
+# Data files (too large for GitHub)
+data/processed/
+data/graphs/
+data/*.csv
+
+# Trained model (too large)
+data/models/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node modules
+frontend/node_modules/
+
+# Alerts database
+backend/alerts_db.json
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
