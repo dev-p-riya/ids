@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 
-import { API } from '../config'
+const API = 'http://localhost:8000/api'
 
 const ATTACK_COLORS = {
   'BENIGN':           '#22c55e',

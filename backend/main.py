@@ -1,46 +1,39 @@
-"""FastAPI entry point for the GNN intrusion detection API.
-
-Run from the backend/ directory:
-    uvicorn main:app --host 127.0.0.1 --port 8000
-Add --reload only for local development.
-"""
-
-import os
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from routes.alerts import router as alerts_router
 from routes.predict import router as predict_router
-from services.inference import ids_model
+from routes.alerts  import router as alerts_router
 
 app = FastAPI(
     title="IDS — Intrusion Detection System",
     description="GNN-based network intrusion detection API",
-    version="1.0.0",
+    version="1.0.0"
 )
 
-# Only the local React dev server by default. Override with a
-# comma-separated CORS_ORIGINS env var, e.g.
-# CORS_ORIGINS=https://example.com,http://localhost:5173
-_origins = os.environ.get("CORS_ORIGINS", "http://localhost:5173")
+# CORS middleware — this is what allows the React frontend
+# (running on port 5173) to talk to this backend (port 8000)
+# Without this, the browser blocks all requests between
+# different ports as a security measure
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in _origins.split(",") if o.strip()],
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Content-Type"],
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
+# Register routes
 app.include_router(predict_router, prefix="/api", tags=["Prediction"])
-app.include_router(alerts_router, prefix="/api", tags=["Alerts"])
+app.include_router(alerts_router,  prefix="/api", tags=["Alerts"])
 
 
 @app.get("/")
 def root():
-    return {"message": "IDS API is running", "docs": "/docs"}
+    return {
+        "message": "IDS API is running",
+        "docs":    "http://localhost:8000/docs"
+    }
 
 
 @app.get("/health")
 def health():
-    return {"status": "healthy", "model_ready": ids_model.is_ready}
+    return {"status": "healthy"}

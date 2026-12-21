@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import AlertTable from '../components/AlertTable'
 
-import { API } from '../config'
+const API = 'http://localhost:8000/api'
 
 const styles = {
   heading: { fontSize: '22px', fontWeight: '700', marginBottom: '4px' },

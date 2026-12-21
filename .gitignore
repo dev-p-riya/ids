@@ -1,39 +1,30 @@
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
+# Virtual environments
 backend/venv/
 ml/venv/
 
-# Environment / secrets
-.env
-.env.*
-!.env.example
-frontend/.env.*
-!frontend/.env.example
+# Data files (too large for GitHub)
+data/processed/
+data/graphs/
+data/*.csv
 
-# Dataset, processed data, graphs and trained models
-# (large; download/train locally — see README)
-data/
-*.csv
-*.pt
-*.pth
-*.pkl
-*.npy
+# Trained model (too large)
+data/models/
 
-# Runtime alert store
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Node modules
+frontend/node_modules/
+
+# Alerts database
 backend/alerts_db.json
 
-# Node / frontend build
-node_modules/
-frontend/node_modules/
-frontend/dist/
-
-# Editors / OS
+# VS Code
 .vscode/
-.idea/
-.DS_Store
+
+# Windows
 Thumbs.db
 desktop.ini
