@@ -1,8 +1,0 @@
-# ML training/evaluation only. See ../requirements.txt for
-# CPU/CUDA PyTorch wheel guidance (install torch first).
-torch>=2.2
-torch-geometric>=2.5
-numpy>=1.26
-pandas>=2.2
-scikit-learn>=1.4
-matplotlib>=3.8
