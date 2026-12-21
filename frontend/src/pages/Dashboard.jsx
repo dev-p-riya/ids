@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 
-const API = 'http://localhost:8000/api'
+import { API } from '../config'
 const COLORS = ['#ef4444', '#f59e0b', '#6366f1', '#22c55e', '#06b6d4', '#ec4899']
 
 export default function Dashboard() {
